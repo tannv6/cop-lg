@@ -6,12 +6,10 @@
       "line3": "Better ",
       "line4": "Content!"
     },
-    "desc": {
-      "line1": "AI-powered High-Quality",
-      "line2": "Marketing Content Creation Platform!",
-      "line3": "Discover infinite value with COP,",
-      "line4": "accelerating business growth together,"
-    },
+    "desc": [
+      "AI-powered High-Quality Marketing Content Creation Platform!",
+      "Discover infinite value with COP, accelerating business growth together"
+    ],
     "button": {
       "title": "COP",
       "desc": "Contact Us"
@@ -23,7 +21,6 @@
     "create": {
       "tit": "Create any image from text",
       "title": "Image Generator - <1>Create</1>",
-      "image": "/images/service_img01.png",
       "text": [
         "Explore AI image generation using text-to-image prompts.",
         "COP supports only Korean text prompts.",
@@ -86,7 +83,7 @@
       },
       {
         "title": "Custom Service Support",
-        "desc": "Adopt only the features you need, delivered in \na format optimized for your environment"
+        "desc": "Adopt only the features you need, delivered\n in \na format optimized for your environment"
       },
       {
         "title": "Brand Optimized Creation",
@@ -104,11 +101,10 @@
   },
   "priceSection": {
     "title": "Price",
-    "desc": {
-      "line1": "COP provides optimized pricing plans based on",
-      "line2": "your business scale and uses",
-      "line3": "Choose the right plan that covers your needs"
-    },
+    "desc": [
+      "COP provides optimized pricing plans based on your business scale and uses",
+      "Choose the right plan that covers your needs"
+    ],
     "note": "(Pricing is monthly. For annual plans, please contact us separately)"
   },
   "contactSection": {
@@ -131,14 +127,6 @@
     "agree": {
       "prefix": "I have read and agree to the",
       "suffix": " Terms of Service and Privacy Policy"
-    },
-    "alerts": {
-      "captchaRequired": "Please enter the captcha code.",
-      "requiredFields": "Please fill out all required fields.",
-      "invalidEmail": "Please enter a valid email address.",
-      "agreeRequired": "Please agree to the collection and use of personal information.",
-      "success": "Your message has been sent. We’ll review and get back to you shortly.",
-      "serverError": "Server error! Please try again later."
     },
     "submit": "Submit"
   },
