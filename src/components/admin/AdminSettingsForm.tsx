@@ -33,7 +33,7 @@ const AdminSettingsForm: React.FC = () => {
   const [ogImageFile, setOgImageFile] = useState<File | null>(null);
   const [ogImagePreview, setOgImagePreview] = useState<string>("");
   const ogImageRef = useRef<HTMLInputElement | null>(null);
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string;
+  const API_BASE_URL = import.meta.env.VITE_API_SERVICE as string;
   const originUrl = API_BASE_URL.replace(/\/api\/?$/, '');  
 
 
