@@ -109,7 +109,37 @@
       "line2": "your business scale and uses",
       "line3": "Choose the right plan that covers your needs"
     },
-    "note": "(Pricing is monthly. For annual plans, please contact us separately)"
+    "note": "(For annual / enterprise plans, please contact us separately)",
+    "product": {
+      "product1": {
+        "title": "Standard",
+        "credit": "Credit 20,000",
+        "price": "₩ 35,000",
+        "tag": "/ month",
+        "line1": "Image Generator",
+        "line2": "Image Editing ( remove background,\n replace background, expand background,\n selective editing, upscaling )"
+      },
+      "product2": {
+        "title": "Pro",
+        "credit": "Credit 50,000",
+        "price": "₩ 70,000",
+        "tag": "/ month",
+        "line1": "Image Generator",
+        "line2": "Image Editing ( remove background,\n replace background, expand background,\n selective editing, upscaling )",
+        "line3": "Quick Prompt"
+      },
+      "product3": {
+        "title": "Pro +",
+        "credit": "Credit 300,000",
+        "price": "₩ 990,000",
+        "tag": "/ month",
+        "line1": "Image Generator",
+        "line2": "Image Editing ( remove background,\n replace background, expand background,\n selective editing, upscaling )",
+        "line3": "Quick Prompt",
+        "line4": "Optimized for bulk image generation",
+        "line5": "Dedicated technical support"
+      }
+    }
   },
   "contactSection": {
     "title": "Contact us",

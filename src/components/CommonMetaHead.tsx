@@ -19,7 +19,7 @@ const CommonMetaHead = () => {
       <meta property="og:image" content={
         meta.ogImage
           ? (meta.ogImage.startsWith("/")
-              ? `${import.meta.env.VITE_API_BASE_URL}${meta.ogImage}`
+              ? `${import.meta.env.VITE_API_SERVICE}${meta.ogImage}`
               : meta.ogImage)
           : ""
       } />

@@ -15,6 +15,7 @@ export default function PrivacyPolicy() {
   const initialTab = searchParams.get("tab") === "1" ? "consent" : "policy";
   const [activeTab, setActiveTab] = useState<"policy" | "consent">(initialTab);
   const [policyHtml, setPolicyHtml] = useState("");
+  const [consentHtml, setConsentHtml] = useState("");
 
   useEffect(() => {
     const tabParam = searchParams.get("tab");
@@ -32,6 +33,26 @@ export default function PrivacyPolicy() {
             setPolicyHtml("<p>정책을 불러오지 못했습니다.</p>");
           });
     }
+
+    if (activeTab === "consent" && !isEnglish) {
+      getPolicy("consent")
+          .then((res) => {
+            const decoded = decodeHTML(res.content || "");
+            setConsentHtml(decoded);
+          })
+          .catch(() => {
+            setConsentHtml("<p>동의 내용을 불러오지 못했습니다.</p>");
+          });
+    }
+
+    const url = new URL(window.location.href);
+    if (activeTab === 'consent') {
+      url.searchParams.set('tab', '1');
+    } else {
+      url.searchParams.delete('tab');
+    }
+
+    window.history.replaceState({}, '', url);
   }, [activeTab, isEnglish]);
 
   const decodeHTML = (html: string): string => {
@@ -117,52 +138,13 @@ export default function PrivacyPolicy() {
                           __html: isEnglish ? englishPrivacyHtml : policyHtml,
                         }}
                     />
-                ) : isEnglish ? (
+                ) : (
                     <div
                         className="tab_content personal"
-                        dangerouslySetInnerHTML={{ __html: englishConsentHtml }}
+                        dangerouslySetInnerHTML={{
+                          __html: isEnglish ? englishConsentHtml : consentHtml,
+                        }}
                     />
-                ) : (
-                    <div className="tab_content personal">
-                      <div>
-                        <p>
-                          주식회사 엘지씨엔에스(이하 "회사")는 COP 서비스 제공을 위해
-                          개인정보보호법에 따라 개인정보를 수집합니다.
-                        </p>
-                      </div>
-                      <div>
-                        <h2>1. 개인정보의 수집·이용 목적, 수집 항목, 보유·이용 기간</h2>
-                        <table>
-                          <tbody>
-                          <tr>
-                            <td>구분</td>
-                            <td>수집·이용 목적</td>
-                            <td>수집 항목</td>
-                            <td>보유·이용 기간</td>
-                          </tr>
-                          <tr>
-                            <td>문의하기</td>
-                            <td>고객의 서비스 문의 응대</td>
-                            <td>필수 항목 : 이름, 연락처, 이메일, 회사명, 메모</td>
-                            <td>수집일로부터 6개월까지</td>
-                          </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                      <div>
-                        <h2>2. 동의를 거부할 권리 및 동의 거부에 따른 불이익</h2>
-                      </div>
-                      <div>
-                        <p>
-                          이용자는 개인정보 수집·이용에 동의하지 않을 권리가 있으나,
-                          문의 응대를 위한 필수정보 제공에 동의를 거부할 경우,
-                          서비스 이용이 제한될 수 있습니다.
-                        </p>
-                        <p>
-                          ※ 자세한 내용은 <span>개인정보처리방침</span>을 확인해주시기 바랍니다.
-                        </p>
-                      </div>
-                    </div>
                 )}
               </div>
             </div>
