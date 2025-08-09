@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import { Link } from "react-router-dom";
 
 import { getPolicy, updatePolicy } from "../../api/admin";
 
@@ -59,7 +60,10 @@ const AdminPolicyForm: React.FC = () => {
 
   return (
     <div className="container-fluid">
-      <h3>약관 및 정책</h3>
+      <div className="btn-group mb-3">
+        <Link className="btn btn-primary" to="/AdmMaster/policy">개인정보처리방침</Link>
+        <Link className="btn btn-secondary" to="/AdmMaster/consent">개인정보수집·이용동의</Link>
+      </div>
       <div className="card shadow mb-4">
         <div className="card-header d-flex justify-content-end">
           <button onClick={handleSubmit} className="btn btn-primary btn-sm">
